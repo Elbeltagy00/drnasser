@@ -1135,7 +1135,7 @@ fieldset.field{ border:0; min-width:0; }
     document.getElementById('load-map').addEventListener('click', function(){
         var iframe = document.createElement('iframe');
         iframe.title = 'موقع العيادة على الخريطة';
-        iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin');
+        iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox');
         iframe.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
         iframe.src = 'https://www.google.com/maps?q=30.9758125,31.1771875&z=17&output=embed';
         var wrap = document.getElementById('map-wrap');
