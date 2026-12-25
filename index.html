@@ -667,6 +667,12 @@ fieldset.field{ border:0; min-width:0; }
                     <p class="field-error" id="bk-phone-error"></p>
                 </div>
 
+                <div class="field">
+                    <label class="field-label" for="bk-age">السن</label>
+                    <input id="bk-age" type="text" inputmode="numeric" autocomplete="off" maxlength="3" aria-describedby="bk-age-error">
+                    <p class="field-error" id="bk-age-error"></p>
+                </div>
+
                 <p class="hint" id="bk-loading" role="status">بنجيب المواعيد المتاحة...</p>
 
                 <fieldset class="field" id="bk-days-field" hidden>
@@ -977,7 +983,7 @@ fieldset.field{ border:0; min-width:0; }
         var API = 'https://evuokfdiclptvedkckuu.supabase.co/rest/v1/rpc/';
         var KEY = 'sb_publishable_Kb89knORciLkHAquxd8sqg_wwEFsfoe';
         var $ = function(id){ return document.getElementById(id); };
-        var form = $('book-form'), nameBox = $('bk-name'), phoneBox = $('bk-phone'), submit = $('bk-submit');
+        var form = $('book-form'), nameBox = $('bk-name'), phoneBox = $('bk-phone'), ageBox = $('bk-age'), submit = $('bk-submit');
         var days = [], pickedDay = '', pickedTime = '', loadedAt = 0, sending = false;
 
         var MESSAGES = {
@@ -999,6 +1005,18 @@ fieldset.field{ border:0; min-width:0; }
                 if(!res.ok) throw new Error('HTTP ' + res.status);
                 return res.json();
             }).finally(function(){ clearTimeout(timer); });
+        }
+
+        // لو برنامج العيادة لسه مبيستقبلش السن، الحجز يكمل من غيره بدل ما يفشل
+        function create(body){
+            return call('web_booking_create', body).catch(function(err){
+                if(/HTTP (400|404)/.test(String(err && err.message))){
+                    var plain = {};
+                    for(var k in body){ if(k !== 'p_age') plain[k] = body[k]; }
+                    return call('web_booking_create', plain);
+                }
+                throw err;
+            });
         }
 
         function dayParts(iso){
@@ -1087,6 +1105,15 @@ fieldset.field{ border:0; min-width:0; }
                                   .replace(/[\u06F0-\u06F9]/g, function(c){ return c.charCodeAt(0) - 0x06F0; }).replace(/[^0-9]/g, '');
             return /^(0020|20)?0?1[0125][0-9]{8}$/.test(v) ? '' : 'اكتب رقم موبايل من 11 رقم، زي 01012345678.';
         }
+        function ageValue(){
+            var v = ageBox.value.replace(/[\u0660-\u0669]/g, function(c){ return c.charCodeAt(0) - 0x0660; })
+                                .replace(/[\u06F0-\u06F9]/g, function(c){ return c.charCodeAt(0) - 0x06F0; }).trim();
+            return /^[0-9]{1,3}$/.test(v) && +v >= 1 && +v <= 120 ? +v : 0;
+        }
+        function ageProblem(){
+            return ageValue() ? '' : 'اكتب السن بالأرقام، من 1 لـ 120.';
+        }
+        ageBox.addEventListener('input', function(){ if(ageBox.hasAttribute('aria-invalid')) fieldError(ageBox, ageProblem()); });
         nameBox.addEventListener('input', function(){ if(nameBox.hasAttribute('aria-invalid')) fieldError(nameBox, nameProblem()); });
         phoneBox.addEventListener('input', function(){ if(phoneBox.hasAttribute('aria-invalid')) fieldError(phoneBox, phoneProblem()); });
 
@@ -1094,14 +1121,15 @@ fieldset.field{ border:0; min-width:0; }
             e.preventDefault();
             if(sending) return;
             $('bk-error').textContent = '';
-            var badName = fieldError(nameBox, nameProblem()), badPhone = fieldError(phoneBox, phoneProblem());
+            var badName = fieldError(nameBox, nameProblem()), badPhone = fieldError(phoneBox, phoneProblem()), badAge = fieldError(ageBox, ageProblem());
             $('bk-time-error').textContent = pickedTime ? '' : 'اختار الميعاد اللي يناسبك.';
             if(badName){ nameBox.focus(); return; }
             if(badPhone){ phoneBox.focus(); return; }
+            if(badAge){ ageBox.focus(); return; }
             if(!pickedTime){ var first = $('bk-times').querySelector('input'); if(first) first.focus(); return; }
 
             sending = true; submit.disabled = true; submit.textContent = 'بنحجز...';
-            call('web_booking_create', { p_name: nameBox.value, p_phone: phoneBox.value, p_date: pickedDay, p_time: pickedTime }).then(function(r){
+            create({ p_name: nameBox.value, p_phone: phoneBox.value, p_age: ageValue(), p_date: pickedDay, p_time: pickedTime }).then(function(r){
                 if(r && r.ok){
                     var p = dayParts(r.date);
                     $('bk-when').textContent = p.name + ' ' + p.date + ' الساعة ' + time12(r.time);
@@ -1113,6 +1141,7 @@ fieldset.field{ border:0; min-width:0; }
                 var code = r && r.code;
                 if(code === 'bad_name'){ fieldError(nameBox, 'اكتب اسمين على الأقل، من غير أرقام أو رموز.'); nameBox.focus(); }
                 else if(code === 'bad_phone'){ fieldError(phoneBox, 'اكتب رقم موبايل من 11 رقم، زي 01012345678.'); phoneBox.focus(); }
+                else if(code === 'bad_age'){ fieldError(ageBox, 'اكتب السن بالأرقام، من 1 لـ 120.'); ageBox.focus(); }
                 else if(code === 'closed'){ show('off'); }
                 else {
                     if(code === 'slot_taken'){ pickedTime = ''; return load().then(function(){ $('bk-error').textContent = MESSAGES.slot_taken; }); }
@@ -1127,6 +1156,7 @@ fieldset.field{ border:0; min-width:0; }
 
         $('bk-again').addEventListener('click', function(){
             nameBox.value = '';
+            ageBox.value = '';
             show(days.length ? 'form' : 'off');
             if(days.length) nameBox.focus();
         });
