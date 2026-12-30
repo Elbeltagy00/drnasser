@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة تحكم الموقع | د. ناصر البلتاجي</title>
+<link rel="icon" type="image/png" href="liver.png">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--hot:#b21f2d;--ink:#121518;--bg:#f5f6f7;--card:#fff;--text:#121518;--soft:#565f67;--line:#dfe3e6;--ok:#127038;--error:#a9261b;--head:'Alexandria','IBM Plex Sans Arabic',sans-serif;--shadow:0 1px 2px rgba(18,21,24,.06),0 18px 36px -26px rgba(18,21,24,.3)}
+*{margin:0;padding:0;box-sizing:border-box}
+[hidden]{display:none !important}
+body{font-family:'IBM Plex Sans Arabic',sans-serif;font-size:16px;line-height:1.7;background:var(--bg);color:var(--text)}
+h1,h2,h3{font-family:var(--head);line-height:1.35}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #ffbf47;outline-offset:2px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 22px;border:1.5px solid transparent;border-radius:12px;font-weight:700;cursor:pointer;text-decoration:none;background:var(--hot);color:#fff;transition:transform .2s,opacity .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn[disabled]{opacity:.55;cursor:default;transform:none}
+#save[disabled]{opacity:1;background:#e3e7ea;color:#5d666e}
+.btn.line{background:var(--card);color:var(--text);border-color:var(--line)}
+.btn.ok{background:var(--ok)}
+#save{flex-direction:column;gap:0;line-height:1.35;min-width:150px}
+#save small{font-size:11px;font-weight:500;opacity:.8}
+.card.warn{border-color:var(--hot);background:#fdf3f4}
+.btn.small{min-height:38px;padding:4px 14px;font-size:14px}
+.btn.danger{background:#fdecee;color:var(--error)}
+
+label.f{display:block;font-weight:700;margin-bottom:6px}
+input[type=text],input[type=email],input[type=password],input[type=tel],input[type=number],input[type=url],select,textarea{width:100%;min-height:48px;padding:9px 14px;border:1.5px solid #c3c9ce;border-radius:12px;background:var(--card)}
+textarea{min-height:96px;resize:vertical;line-height:1.7}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--hot);box-shadow:0 0 0 4px rgba(178,31,45,.14)}
+.ltr{direction:ltr;text-align:right}
+
+/* الدخول */
+.login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.login form{width:min(420px,100%);background:var(--card);border:1px solid var(--line);border-radius:24px;padding:34px;box-shadow:var(--shadow);display:grid;gap:16px}
+.login h1{font-size:25px}
+.login p{color:var(--soft)}
+.msg{color:var(--error);font-weight:600;min-height:1.7em}
+
+/* التطبيق */
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+.side{background:var(--ink);color:#fff;padding:22px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.side h1{font-size:19px;padding:0 12px 14px}
+.side nav{display:grid;gap:6px}
+.tab{border:0;background:none;color:#c9ced3;text-align:right;padding:12px 14px;border-radius:12px;cursor:pointer;font-weight:600;white-space:nowrap}
+.tab:hover{background:#23282d;color:#fff}
+.tab[aria-selected=true]{background:var(--hot);color:#fff}
+.side .foot{margin-top:auto;display:grid;gap:8px}
+.side .btn.line{background:transparent;color:#fff;border-color:#3a4046}
+main{padding:30px clamp(16px,4vw,44px) 110px;min-width:0}
+.head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.head h2{font-size:27px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow);margin-bottom:16px}
+.card h3{font-size:18px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.hint{color:var(--soft);font-size:14px;margin-top:8px}
+.row{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin-bottom:10px}
+.row .body{flex:1;min-width:0}
+.row b{display:block;font-weight:600;overflow-wrap:anywhere}
+.row small{color:var(--soft);font-size:14px}
+.row small i{font-style:normal;color:var(--hot);letter-spacing:2px;margin-inline-start:8px}
+.row.off b{color:#8a929a}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+
+/* زرار ON / OFF */
+.sw{position:relative;width:74px;height:34px;border-radius:99px;border:0;background:#8b949c;color:#fff;font-weight:700;font-size:13px;cursor:pointer;flex:none;direction:ltr;transition:background-color .25s}
+.sw::before{content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .25s}
+.sw span{position:absolute;right:11px;top:50%;transform:translateY(-50%)}
+.sw[aria-checked=true]{background:var(--ok)}
+.sw[aria-checked=true]::before{transform:translateX(40px)}
+.sw[aria-checked=true] span{right:auto;left:14px}
+.line-sw{display:flex;align-items:center;justify-content:space-between;gap:14px;font-weight:700}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:8px 16px;cursor:pointer;font-weight:600;min-height:46px}
+.chip[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#fff}
+
+.photo{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.photo button{position:absolute;bottom:8px;left:8px}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-bottom:12px}
+
+.save{position:fixed;left:0;right:250px;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:12px clamp(16px,4vw,44px);display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:5}
+.save span{color:var(--soft);font-weight:600}
+.save.dirty span{color:var(--hot)}
+
+.back{position:fixed;inset:0;background:rgba(18,21,24,.55);display:grid;place-items:center;padding:18px;z-index:20}
+.dialog{background:var(--card);border-radius:22px;padding:26px;width:min(520px,100%);max-height:92vh;overflow:auto;display:grid;gap:14px}
+.dialog .acts{justify-content:flex-end}
+.toast{position:fixed;bottom:86px;left:50%;transform:translate(-50%,12px);background:var(--ink);color:#fff;padding:10px 22px;border-radius:99px;opacity:0;pointer-events:none;transition:.3s;z-index:30;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:860px){
+  .app{display:block}
+  .side{position:static;height:auto;padding:12px}
+  .side h1{padding-bottom:8px}
+  .side nav{grid-template-columns:1fr 1fr}
+  .tab{text-align:center;background:#1d2226}
+  .side .foot{display:flex;margin-top:8px}
+  .side .foot .btn{flex:1}
+  .grid2,.grid3{grid-template-columns:1fr}
+  .row{flex-wrap:wrap}
+  .row .body{flex-basis:100%}
+  .save{right:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+
+<div class="login" id="login" hidden>
+  <form id="login-form" novalidate>
+    <h1>لوحة تحكم الموقع</h1>
+    <p>ادخل بنفس إيميل وباسورد برنامج العيادة.</p>
+    <div><label class="f" for="email">الإيميل</label><input class="ltr" id="email" type="email" autocomplete="username"></div>
+    <div><label class="f" for="pass">الباسورد</label><input class="ltr" id="pass" type="password" autocomplete="current-password"></div>
+    <p class="msg" id="login-msg" role="alert"></p>
+    <button class="btn" id="login-btn" type="submit">دخول</button>
+  </form>
+</div>
+
+<div class="app" id="app" hidden>
+  <aside class="side">
+    <h1>موقع العيادة</h1>
+    <nav role="tablist" id="tabs">
+      <button class="tab" role="tab" data-tab="reviews">التقييمات</button>
+      <button class="tab" role="tab" data-tab="hours">المواعيد والإعلان</button>
+      <button class="tab" role="tab" data-tab="contact">بيانات التواصل</button>
+      <button class="tab" role="tab" data-tab="texts">النصوص والصور</button>
+    </nav>
+    <div class="foot">
+      <a class="btn line" href="./" target="_blank" rel="noopener">شوف الموقع</a>
+      <button class="btn line" id="logout" type="button">خروج</button>
+    </div>
+  </aside>
+  <main>
+    <div class="head"><h2 id="title"></h2><div id="head-action"></div></div>
+    <div id="view"></div>
+  </main>
+  <div class="save" id="savebar"><span id="save-note"></span><button class="btn ok" id="save" type="button"><span id="save-label">حفظ ونشر</span><small dir="ltr">Ctrl+S</small></button></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+    'use strict';
+    var SB = 'https://evuokfdiclptvedkckuu.supabase.co';
+    var KEY = 'sb_publishable_Kb89knORciLkHAquxd8sqg_wwEFsfoe';
+    var SESSION = 'dn_admin';
+    var PHOTOS = SB + '/storage/v1/object/public/site/';
+    var DAYS = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+    var TITLES = { reviews:'التقييمات', hours:'المواعيد والإعلان', contact:'بيانات التواصل', texts:'النصوص والصور' };
+
+    // نفس اللي مكتوب في الصفحة، عشان أول مرة تلاقي البيانات جاهزة للتعديل
+    var DEFAULTS = {
+        reviews:{ rating:'5.0', count:9, items:[
+            { text:'دكتور محترم وشاطر جدا', name:'زياد', source:'على جوجل', stars:5, on:true },
+            { text:'احسن دكتور باطنة', name:'مروة', source:'على جوجل', stars:5, on:true },
+            { text:'دكتور ممتاز عن تجربه', name:'مهند', source:'على جوجل', stars:5, on:true },
+            { text:'ممتاز و بيتقي ربنا في شغله', name:'أحمد', source:'على جوجل', stars:5, on:true },
+            { text:'دكتور ممتاز جدا', name:'محمود', source:'على جوجل', stars:5, on:true } ] },
+        hours:{ from:'17:00', to:'22:00', closed:[5] },
+        notice:{ on:false, text:'' },
+        contact:{ mobile:'01270677710', landline:'0402219799', address:'المحلة الكبرى - أبو شاهين - شارع مستشفى الرواد - بجوار معمل نبضة', map:'https://maps.app.goo.gl/Ug9wx2EMHAGFcmYN9' },
+        texts:{ spec:'استشاري الباطنة والسكر والكبد', memb:'عضو الجمعية الكندية للسكر',
+            about:'د. ناصر عبد المعطي النادي البلتاجي، استشاري الأمراض الباطنة والسكر والكبد، وعضو الجمعية الكندية للسكر.',
+            specialties:[ { title:'الكبد', desc:'تشخيص ومتابعة أمراض الكبد.' }, { title:'السكر', desc:'متابعة مرض السكر وضبط العلاج.' }, { title:'الباطنة', desc:'كشف وعلاج أمراض الباطنة.' } ] },
+        photos:{ doctor:'', gallery:[] }
+    };
+
+    var $ = function(id){ return document.getElementById(id); };
+    var session = null, saved = {}, draft = {}, booking = null, tab = 'reviews', dirty = false, busy = false;
+
+    /* ---------- أدوات ---------- */
+    function h(tag, attrs){
+        var el = document.createElement(tag);
+        for(var k in attrs || {}){
+            if(k === 'on') for(var ev in attrs.on) el.addEventListener(ev, attrs.on[ev]);
+            else if(k === 'text') el.textContent = attrs.text;
+            else if(k === 'value') el.value = attrs.value;
+            else el.setAttribute(k, attrs[k]);
+        }
+        for(var i = 2; i < arguments.length; i++){
+            var c = arguments[i];
+            if(c === null || c === undefined || c === false) continue;
+            (Array.isArray(c) ? c : [c]).forEach(function(x){ el.appendChild(typeof x === 'string' ? document.createTextNode(x) : x); });
+        }
+        return el;
+    }
+    var uid = 0;
+    function field(label, control, hint){
+        control.id = control.id || 'f' + (++uid);
+        return h('div', {}, h('label', { class:'f', for:control.id, text:label }), control, hint ? h('p', { class:'hint', text:hint }) : null);
+    }
+    function input(value, set, attrs){
+        var a = attrs || {};
+        var el = h(a.area ? 'textarea' : 'input', { type:a.type || 'text', maxlength:a.max || 300 });
+        if(a.area) el.removeAttribute('type');
+        if(a.class) el.className = a.class;
+        el.value = value === undefined || value === null ? '' : value;
+        el.addEventListener('input', function(){ set(el.value); touch(); });
+        return el;
+    }
+    function select(options, value, set){
+        var el = h('select', {}, options.map(function(o){ return h('option', { value:o[0], text:o[1] }); }));
+        el.value = value;
+        el.addEventListener('change', function(){ set(el.value); touch(); });
+        return el;
+    }
+    function toggle(on, label, set){
+        var b = h('button', { type:'button', class:'sw', role:'switch', 'aria-checked':String(!!on), 'aria-label':label }, h('span', { text:on ? 'ON' : 'OFF' }));
+        b.addEventListener('click', function(){
+            var next = b.getAttribute('aria-checked') !== 'true';
+            b.setAttribute('aria-checked', String(next));
+            b.firstChild.textContent = next ? 'ON' : 'OFF';
+            set(next); touch();
+        });
+        return b;
+    }
+    var toastTimer;
+    function toast(msg){
+        $('toast').textContent = msg;
+        $('toast').classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function(){ $('toast').classList.remove('show'); }, 3200);
+    }
+    function dialog(content){
+        var box = h('div', { class:'dialog', role:'dialog', 'aria-modal':'true' }, content);
+        var back = h('div', { class:'back' }, box);
+        function close(){ back.remove(); document.removeEventListener('keydown', key); }
+        function key(e){ if(e.key === 'Escape') close(); }
+        document.addEventListener('keydown', key);
+        back.addEventListener('pointerdown', function(e){ if(e.target === back) close(); });
+        document.body.appendChild(back);
+        var first = box.querySelector('textarea,input,button');
+        if(first) first.focus();
+        return close;
+    }
+    function confirmBox(message, yes, then){
+        var close = dialog([
+            h('h3', { text:message }),
+            h('div', { class:'acts' },
+                h('button', { type:'button', class:'btn line', text:'رجوع', on:{ click:function(){ close(); } } }),
+                h('button', { type:'button', class:'btn', text:yes, on:{ click:function(){ close(); then(); } } }))
+        ]);
+    }
+    function copy(v){ return JSON.parse(JSON.stringify(v)); }
+    function latin(v){ return String(v).replace(/[\u0660-\u0669]/g, function(c){ return c.charCodeAt(0) - 0x0660; }); }
+    function time12(t){
+        var h24 = parseInt(t.slice(0, 2), 10);
+        return (h24 % 12 || 12) + ':' + t.slice(3, 5) + (h24 < 12 ? ' ص' : ' م');
+    }
+    function toMinutes(t){ return parseInt(t.slice(0, 2), 10) * 60 + parseInt(t.slice(3, 5), 10); }
+    function fromMinutes(m){ return ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + m % 60).slice(-2); }
+
+    /* ---------- السحابة ---------- */
+    function Fail(code){ var e = new Error(code); e.code = code; return e; }
+    function auth(body, grant){
+        return fetch(SB + '/auth/v1/token?grant_type=' + grant, { method:'POST', headers:{ apikey:KEY, 'Content-Type':'application/json' }, body:JSON.stringify(body) })
+            .then(function(res){
+                if(!res.ok) throw Fail(res.status === 400 ? 'wrong' : 'server');
+                return res.json();
+            }).then(function(j){
+                session = { access:j.access_token, refresh:j.refresh_token, until:Date.now() + ((j.expires_in || 3600) - 60) * 1000 };
+                localStorage.setItem(SESSION, JSON.stringify(session));
+            });
+    }
+    function token(){
+        if(!session) return Promise.reject(Fail('login'));
+        if(Date.now() < session.until) return Promise.resolve(session.access);
+        return auth({ refresh_token:session.refresh }, 'refresh_token').then(function(){ return session.access; })
+            .catch(function(e){ if(e.code === 'wrong'){ signOut(); throw Fail('login'); } throw e; });
+    }
+    function api(path, options){
+        var o = options || {};
+        return token().then(function(t){
+            var headers = { apikey:KEY, Authorization:'Bearer ' + t };
+            if(o.json !== undefined){ headers['Content-Type'] = 'application/json'; headers.Prefer = 'return=representation'; }
+            if(o.type) headers['Content-Type'] = o.type;
+            return fetch(SB + path, { method:o.method || 'GET', headers:headers, body:o.json !== undefined ? JSON.stringify(o.json) : o.body });
+        }).then(function(res){
+            if(res.status === 401){ signOut(); throw Fail('login'); }
+            if(res.status === 404 && path.indexOf('/rest/') === 0) throw Fail('setup');
+            if(!res.ok) throw Fail('server');
+            return res.status === 204 ? null : res.json();
+        });
+    }
+    var ERRORS = {
+        wrong:'الإيميل أو الباسورد غلط.',
+        setup:'لسه فاضل خطوة تجهيز لوحة التحكم في Supabase.',
+        member:'الحساب ده مش حساب العيادة.',
+        login:'ادخل تاني.',
+        server:'السيرفر ما ردش. جرّب تاني.'
+    };
+    function say(e){ return ERRORS[e && e.code] || 'مفيش نت، أو السيرفر ما ردش. جرّب تاني.'; }
+
+    function load(){
+        return Promise.all([
+            api('/rest/v1/web_booking_settings?select=enabled,hours_from,hours_to,slot_minutes,closed_days'),
+            api('/rest/v1/site_content?select=data')
+        ]).then(function(r){
+            if(!r[0] || !r[0].length) throw Fail('member');
+            if(!r[1] || !r[1].length) throw Fail('setup');
+            booking = r[0][0];
+            saved = merge(r[1][0].data || {});
+        });
+    }
+    function merge(data){
+        var all = copy(DEFAULTS);
+        for(var k in data) all[k] = data[k];
+        return all;
+    }
+    // نقرا آخر نسخة ونغيّر الجزء بتاعنا بس، عشان حفظ قسم مايمسحش قسم تاني
+    function saveSections(sections){
+        return api('/rest/v1/site_content?select=data').then(function(rows){
+            if(!rows.length) throw Fail('setup');
+            var data = rows[0].data || {};
+            for(var k in sections) data[k] = sections[k];
+            return api('/rest/v1/site_content?only_row=eq.true', { method:'PATCH', json:{ data:data, updated_at:new Date().toISOString() } });
+        }).then(function(rows){
+            if(!rows || !rows.length) throw Fail('member');
+            for(var k in sections) saved[k] = copy(sections[k]);
+        });
+    }
+
+    /* ---------- الأقسام ---------- */
+    var views = {};
+
+    views.reviews = function(box){
+        var r = draft.reviews;
+        $('head-action').appendChild(h('button', { type:'button', class:'btn', id:'add-review', text:'إضافة رأي', on:{ click:function(){ editReview(-1); } } }));
+        box.appendChild(h('div', { class:'card' }, h('div', { class:'grid2' },
+            field('التقييم اللي ظاهر', input(r.rating, function(v){ r.rating = latin(v); }, { max:3, class:'ltr' }), 'زي اللي على خرائط جوجل، مثلاً 5.0'),
+            field('عدد التقييمات', input(r.count, function(v){ r.count = parseInt(latin(v), 10) || 0; }, { max:5, class:'ltr' })))));
+        r.items.forEach(function(item, i){
+            box.appendChild(h('div', { class:'row' + (item.on === false ? ' off' : '') },
+                h('div', { class:'body' },
+                    h('b', { text:item.text }),
+                    h('small', {}, item.name + ' · ' + item.source, h('i', { text:'★★★★★'.slice(0, item.stars || 5) }))),
+                h('div', { class:'acts' },
+                    h('button', { type:'button', class:'btn line small', text:'تعديل', on:{ click:function(){ editReview(i); } } }),
+                    h('button', { type:'button', class:'btn danger small', text:'حذف', on:{ click:function(){
+                        confirmBox('تحذف رأي ' + item.name + '؟', 'احذف', function(){ r.items.splice(i, 1); touch(); render(); });
+                    } } })),
+                toggle(item.on !== false, 'إظهار رأي ' + item.name, function(v){ item.on = v; render(); })));
+        });
+        if(!r.items.length) box.appendChild(h('p', { class:'hint', text:'مفيش آراء. دوس «إضافة رأي».' }));
+    };
+
+    function editReview(index){
+        var items = draft.reviews.items;
+        var x = index < 0 ? { text:'', name:'', source:'على جوجل', stars:5, on:true } : copy(items[index]);
+        var msg = h('p', { class:'msg' });
+        var text = h('textarea', { maxlength:220, value:x.text });
+        var name = h('input', { type:'text', maxlength:30, value:x.name });
+        var source = h('select', {}, ['على جوجل','على واتساب','من العيادة'].map(function(s){ return h('option', { value:s, text:s }); }));
+        var stars = h('select', {}, [5,4,3,2,1].map(function(n){ return h('option', { value:n, text:'★★★★★'.slice(0, n) }); }));
+        source.value = x.source; stars.value = x.stars;
+        function done(){
+            if(!text.value.trim()){ msg.textContent = 'اكتب كلام المريض.'; text.focus(); return; }
+            if(!name.value.trim()){ msg.textContent = 'اكتب الاسم.'; name.focus(); return; }
+            var item = { text:text.value.trim(), name:name.value.trim(), source:source.value, stars:+stars.value, on:x.on };
+            if(index < 0) items.push(item); else items[index] = item;
+            close(); touch(); render();
+        }
+        var close = dialog([
+            h('h3', { text:index < 0 ? 'رأي جديد' : 'تعديل الرأي' }),
+            field('كلام المريض', text, 'اكتبه زي ما قاله.'),
+            field('الاسم الأول', name),
+            h('div', { class:'grid2' }, field('جه منين', source), field('النجوم', stars)),
+            msg,
+            h('div', { class:'acts' },
+                h('button', { type:'button', class:'btn line', text:'إلغاء', on:{ click:function(){ close(); } } }),
+                h('button', { type:'button', class:'btn', id:'review-done', text:'تم', on:{ click:done } }))
+        ]);
+        text.addEventListener('keydown', function(e){ if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); name.focus(); } });
+        name.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); done(); } });
+    }
+
+    views.hours = function(box){
+        var hr = draft.hours, n = draft.notice, b = draft.booking;
+        var times = [];
+        for(var m = 7 * 60; m <= 23 * 60 + 30; m += 30) times.push([fromMinutes(m), time12(fromMinutes(m))]);
+        var last = h('p', { class:'hint', id:'last-slot' });
+        function paintLast(){
+            var end = toMinutes(hr.to) - b.slot;
+            last.textContent = end >= toMinutes(hr.from) ? 'آخر ميعاد ينفع يتحجز من الموقع: ' + time12(fromMinutes(end)) : 'وقت القفل لازم يكون بعد وقت الفتح.';
+        }
+        if(mismatch()){
+            var live = liveHours();
+            box.appendChild(h('div', { class:'card warn', id:'mismatch' },
+                h('b', { text:'الحجز من الموقع شغال دلوقتي من ' + time12(live.from) + ' إلى ' + time12(live.to) + '، والمكتوب في الموقع من ' + time12(saved.hours.from) + ' إلى ' + time12(saved.hours.to) + '.' }),
+                h('p', { class:'hint', text:'ظبّط المواعيد تحت ودوس «حفظ ونشر» عشان الاتنين يبقوا واحد.' })));
+        }
+        box.appendChild(h('div', { class:'card' },
+            h('h3', { text:'مواعيد العيادة' }),
+            h('div', { class:'grid3' },
+                field('من', select(times, hr.from, function(v){ hr.from = v; paintLast(); })),
+                field('إلى', select(times, hr.to, function(v){ hr.to = v; paintLast(); })),
+                field('مدة الكشف', select([[15,'ربع ساعة'],[20,'20 دقيقة'],[30,'نص ساعة'],[45,'45 دقيقة'],[60,'ساعة']], b.slot, function(v){ b.slot = +v; paintLast(); }))),
+            h('p', { class:'f', style:'font-weight:700;margin:16px 0 8px', text:'أيام الإجازة' }),
+            h('div', { class:'chips' }, [6,0,1,2,3,4,5].map(function(d){
+                var chip = h('button', { type:'button', class:'chip', 'data-day':d, 'aria-pressed':String(hr.closed.indexOf(d) >= 0), text:DAYS[d] });
+                chip.addEventListener('click', function(){
+                    var at = hr.closed.indexOf(d);
+                    if(at >= 0) hr.closed.splice(at, 1); else hr.closed.push(d);
+                    chip.setAttribute('aria-pressed', String(at < 0)); touch();
+                });
+                return chip;
+            })),
+            last));
+        paintLast();
+        box.appendChild(h('div', { class:'card' },
+            h('div', { class:'line-sw' }, 'الحجز من الموقع', toggle(b.enabled, 'الحجز من الموقع', function(v){ b.enabled = v; })),
+            h('p', { class:'hint', text:'لو غيرت المواعيد من برنامج العيادة، الموقع هياخد الجديد لوحده.' })));
+        var note = input(n.text, function(v){ n.text = v; }, { max:120 });
+        note.id = 'notice-text';
+        box.appendChild(h('div', { class:'card' },
+            h('div', { class:'line-sw', style:'margin-bottom:12px' }, 'إعلان فوق الموقع', toggle(n.on, 'إعلان فوق الموقع', function(v){ n.on = v; })),
+            field('الكلام', note, 'مثلاً: العيادة إجازة يوم الأحد الجاي.')));
+    };
+
+    views.contact = function(box){
+        var c = draft.contact;
+        box.appendChild(h('div', { class:'card' },
+            h('div', { class:'grid2' },
+                field('الموبايل والواتساب', input(c.mobile, function(v){ c.mobile = latin(v); }, { max:14, class:'ltr', type:'tel' })),
+                field('الأرضي', input(c.landline, function(v){ c.landline = latin(v); }, { max:14, class:'ltr', type:'tel' }), 'سيبه فاضي لو مش عايزه يظهر.'))));
+        box.appendChild(h('div', { class:'card' },
+            field('العنوان', input(c.address, function(v){ c.address = v; }, { area:true, max:200 })),
+            h('div', { style:'height:14px' }),
+            field('لينك خرائط جوجل', input(c.map, function(v){ c.map = v.trim(); }, { max:400, class:'ltr', type:'url' }))));
+    };
+
+    views.texts = function(box){
+        var t = draft.texts, p = draft.photos;
+        box.appendChild(h('div', { class:'card' },
+            h('h3', { text:'أول الصفحة' }),
+            h('div', { class:'grid2' },
+                field('التخصص تحت الاسم', input(t.spec, function(v){ t.spec = v; }, { max:70 })),
+                field('العضوية', input(t.memb, function(v){ t.memb = v; }, { max:70 })))));
+        box.appendChild(h('div', { class:'card' },
+            h('h3', { text:'التخصصات' }),
+            h('div', { class:'grid3' }, t.specialties.map(function(s, i){
+                return h('div', {},
+                    field('التخصص ' + (i + 1), input(s.title, function(v){ s.title = v; }, { max:30 })),
+                    h('div', { style:'height:10px' }),
+                    field('وصفه', input(s.desc, function(v){ s.desc = v; }, { area:true, max:120 })));
+            }))));
+        box.appendChild(h('div', { class:'card' },
+            h('h3', { text:'عن الدكتور' }),
+            field('النبذة', input(t.about, function(v){ t.about = v; }, { area:true, max:500 })),
+            h('p', { style:'font-weight:700;margin:16px 0 8px', text:'صورة الدكتور' }),
+            h('div', { class:'photos' }, p.doctor ? photo(p.doctor, function(){ p.doctor = ''; }) : null),
+            picker(p.doctor ? 'غيّر الصورة' : 'ارفع صورة', false, function(urls){ p.doctor = urls[0]; })));
+        box.appendChild(h('div', { class:'card' },
+            h('h3', { text:'صور العيادة' }),
+            h('div', { class:'photos' }, p.gallery.map(function(url, i){ return photo(url, function(){ p.gallery.splice(i, 1); }); })),
+            picker('ارفع صور', true, function(urls){ p.gallery = p.gallery.concat(urls).slice(0, 12); }),
+            h('p', { class:'hint', text:'لحد 12 صورة. ماترفعش صور فيها مرضى.' })));
+    };
+
+    function photo(url, remove){
+        return h('div', { class:'photo' }, h('img', { src:url, alt:'' }),
+            h('button', { type:'button', class:'btn danger small', text:'شيل', on:{ click:function(){ remove(); touch(); render(); } } }));
+    }
+    function shrink(file){
+        return new Promise(function(resolve, reject){
+            var url = URL.createObjectURL(file), img = new Image();
+            img.onload = function(){
+                var scale = Math.min(1, 1400 / Math.max(img.width, img.height));
+                var c = document.createElement('canvas');
+                c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+                var g = c.getContext('2d');
+                g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+                g.drawImage(img, 0, 0, c.width, c.height);
+                URL.revokeObjectURL(url);
+                c.toBlob(function(b){ if(b) resolve(b); else reject(Fail('image')); }, 'image/jpeg', .84);
+            };
+            img.onerror = function(){ URL.revokeObjectURL(url); reject(Fail('image')); };
+            img.src = url;
+        });
+    }
+    function picker(label, many, add){
+        var file = h('input', { type:'file', accept:'image/*', hidden:'' });
+        if(many) file.multiple = true;
+        var button = h('button', { type:'button', class:'btn line', text:label, on:{ click:function(){ file.click(); } } });
+        file.addEventListener('change', function(){
+            var files = Array.prototype.slice.call(file.files, 0, 12);
+            if(!files.length) return;
+            button.disabled = true; button.textContent = 'بيرفع...';
+            var urls = [];
+            files.reduce(function(chain, f){
+                return chain.then(function(){ return shrink(f); }).then(function(blob){
+                    var name = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8) + '.jpg';
+                    return api('/storage/v1/object/site/' + name, { method:'POST', body:blob, type:'image/jpeg' }).then(function(){ urls.push(PHOTOS + name); });
+                });
+            }, Promise.resolve())
+            .catch(function(e){ toast(e.code === 'image' ? 'الصورة دي ما تنفعش، جرّب JPG أو PNG.' : say(e)); })
+            .then(function(){
+                if(urls.length){ add(urls); touch(); toast('اترفعت. دوس «حفظ ونشر» عشان تظهر.'); }
+                render();
+            });
+        });
+        return h('div', {}, button, file);
+    }
+
+    /* ---------- العرض والحفظ ---------- */
+    function liveHours(){
+        return { from:String(booking.hours_from).slice(0, 5), to:String(booking.hours_to).slice(0, 5),
+            closed:String(booking.closed_days || '').split(',').filter(Boolean).map(Number).sort() };
+    }
+    function mismatch(){
+        var live = liveHours(), site = saved.hours;
+        return live.from !== site.from || live.to !== site.to || live.closed.join() !== site.closed.slice().sort().join();
+    }
+    function canSave(){ return !busy && (dirty || (tab === 'hours' && mismatch())); }
+    function begin(name){
+        tab = name; dirty = false;
+        draft = copy(saved);
+        draft.booking = { enabled:booking.enabled !== false, slot:+booking.slot_minutes || 30 };
+        render();
+        window.scrollTo(0, 0);
+    }
+    function render(){
+        var y = window.scrollY;
+        $('title').textContent = TITLES[tab];
+        $('head-action').textContent = '';
+        $('view').textContent = '';
+        views[tab]($('view'));
+        Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(b){ b.setAttribute('aria-selected', String(b.dataset.tab === tab)); });
+        paintSave();
+        window.scrollTo(0, y);
+    }
+    function touch(){ dirty = true; paintSave(); }
+    function paintSave(){
+        $('savebar').classList.toggle('dirty', dirty);
+        $('save-note').textContent = dirty ? 'فيه تعديلات لسه ما اتحفظتش' : 'كل حاجة محفوظة';
+        $('save').disabled = !canSave();
+    }
+
+    function problem(){
+        if(tab === 'reviews'){
+            var rating = parseFloat(draft.reviews.rating);
+            if(!(rating >= 1 && rating <= 5)) return 'التقييم لازم يكون من 1 لـ 5.';
+        }
+        if(tab === 'hours'){
+            if(toMinutes(draft.hours.to) - toMinutes(draft.hours.from) < draft.booking.slot) return 'وقت القفل لازم يكون بعد وقت الفتح.';
+            if(draft.hours.closed.length > 6) return 'لازم يوم واحد شغال على الأقل.';
+            if(draft.notice.on && !draft.notice.text.trim()) return 'اكتب كلام الإعلان أو اقفله.';
+        }
+        if(tab === 'contact'){
+            var c = draft.contact;
+            if(!/^01[0125][0-9]{8}$/.test(c.mobile.replace(/\s/g, ''))) return 'رقم الموبايل لازم 11 رقم ويبدأ بـ 01.';
+            if(c.landline && !/^0[0-9]{7,11}$/.test(c.landline.replace(/\s/g, ''))) return 'الرقم الأرضي مش مظبوط.';
+            if(!c.address.trim()) return 'اكتب العنوان.';
+            if(c.map && c.map.indexOf('https://') !== 0) return 'لينك الخريطة لازم يبدأ بـ https://';
+        }
+        return '';
+    }
+
+    function storedPhotos(p){ return [p.doctor].concat(p.gallery || []).filter(function(u){ return u && u.indexOf(PHOTOS) === 0; }); }
+
+    function save(){
+        if(!canSave()) return;
+        var bad = problem();
+        if(bad){ toast(bad); return; }
+        busy = true; paintSave(); $('save-label').textContent = 'بيحفظ...';
+        var job, gone = [];
+        if(tab === 'reviews') job = saveSections({ reviews:draft.reviews });
+        else if(tab === 'contact'){
+            draft.contact.mobile = draft.contact.mobile.replace(/\s/g, '');
+            draft.contact.landline = draft.contact.landline.replace(/\s/g, '');
+            job = saveSections({ contact:draft.contact });
+        }
+        else if(tab === 'texts'){
+            var keep = storedPhotos(draft.photos);
+            gone = storedPhotos(saved.photos).filter(function(u){ return keep.indexOf(u) < 0; });
+            job = saveSections({ texts:draft.texts, photos:draft.photos });
+        }
+        else {
+            var hr = draft.hours, b = draft.booking;
+            var closed = hr.closed.slice().sort();
+            job = api('/rest/v1/web_booking_settings?only_row=eq.true', { method:'PATCH', json:{
+                enabled:b.enabled, hours_from:hr.from, hours_to:hr.to, slot_minutes:b.slot, closed_days:closed.join(','), updated_at:new Date().toISOString() } })
+                .then(function(rows){
+                    if(!rows || !rows.length) throw Fail('member');
+                    booking = rows[0];
+                    return saveSections({ hours:{ from:hr.from, to:hr.to, closed:closed }, notice:draft.notice });
+                });
+        }
+        job.then(function(){
+            dirty = false;
+            toast('اتحفظ ونزل على الموقع.');
+            // الصور اللي اتشالت تتمسح من المخزن كمان
+            gone.forEach(function(u){ api('/storage/v1/object/site/' + u.slice(PHOTOS.length), { method:'DELETE' }).catch(function(){}); });
+        }).catch(function(e){ toast(say(e)); })
+        .then(function(){ busy = false; $('save-label').textContent = 'حفظ ونشر'; if(!dirty) render(); else paintSave(); });
+    }
+
+    /* ---------- الدخول ---------- */
+    function showLogin(msg){
+        $('app').hidden = true; $('login').hidden = false;
+        $('login-msg').textContent = msg || '';
+        $('email').focus();
+    }
+    function signOut(){
+        session = null; dirty = false;
+        localStorage.removeItem(SESSION);
+        showLogin();
+    }
+    function enter(){
+        return load().then(function(){
+            $('login').hidden = true; $('app').hidden = false;
+            begin(tab);
+        });
+    }
+
+    $('login-form').addEventListener('submit', function(e){
+        e.preventDefault();
+        var email = $('email').value.trim(), pass = $('pass').value;
+        if(!email || !pass){ $('login-msg').textContent = 'اكتب الإيميل والباسورد.'; return; }
+        $('login-btn').disabled = true; $('login-msg').textContent = '';
+        auth({ email:email, password:pass }, 'password').then(enter)
+            .then(function(){ $('pass').value = ''; })
+            .catch(function(err){
+                if(err.code === 'member'){ session = null; localStorage.removeItem(SESSION); }
+                $('login-msg').textContent = say(err);
+            })
+            .then(function(){ $('login-btn').disabled = false; });
+    });
+    $('email').addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); $('pass').focus(); } });
+    $('logout').addEventListener('click', function(){
+        if(dirty) confirmBox('فيه تعديلات ما اتحفظتش. تخرج من غير حفظ؟', 'اخرج', signOut);
+        else signOut();
+    });
+    $('tabs').addEventListener('click', function(e){
+        var name = e.target.dataset && e.target.dataset.tab;
+        if(!name || name === tab) return;
+        if(dirty) confirmBox('فيه تعديلات ما اتحفظتش. تسيبها؟', 'سيبها', function(){ begin(name); });
+        else begin(name);
+    });
+    $('save').addEventListener('click', save);
+    document.addEventListener('keydown', function(e){
+        if((e.ctrlKey || e.metaKey) && e.code === 'KeyS'){ e.preventDefault(); save(); }
+    });
+    document.addEventListener('keydown', function(e){
+        if(e.key !== 'Enter' || e.shiftKey || !e.target.matches('#view input, #view select, #view textarea')) return;
+        e.preventDefault();
+        var fields = Array.prototype.slice.call(document.querySelectorAll('#view input:not([type=file]), #view select, #view textarea'));
+        var next = fields[fields.indexOf(e.target) + 1];
+        if(next) next.focus(); else save();
+    });
+    window.addEventListener('beforeunload', function(e){ if(dirty){ e.preventDefault(); e.returnValue = ''; } });
+
+    try{ session = JSON.parse(localStorage.getItem(SESSION)); }catch(e){}
+    if(session) enter().catch(function(e){ showLogin(say(e)); });
+    else showLogin();
+})();
+</script>
+</body>
+</html>
