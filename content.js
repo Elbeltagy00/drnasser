@@ -4,6 +4,7 @@
     var SB = 'https://evuokfdiclptvedkckuu.supabase.co';
     var KEY = 'sb_publishable_Kb89knORciLkHAquxd8sqg_wwEFsfoe';   // مفتاح عام: قراءة محتوى الصفحة بس
     var STORE = 'dn_content';
+    var SHOW = 9;   // عدد التقييمات الظاهرة، والباقي ورا زرار «المزيد»
     var PHOTOS = SB + '/storage/v1/object/public/site/';
     var DAYS = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
     var root = document.documentElement;
@@ -77,6 +78,17 @@
     }
     function el(tag, value){ var x = document.createElement(tag); if(value) x.textContent = value; return x; }
 
+    // واحد من جوجل وواحد من العيادة بالتبادل، والزيادة من أي ناحية في الآخر
+    function alternate(items){
+        var clinic = [], google = [], out = [];
+        items.forEach(function(x){ (str(x.source).indexOf('العيادة') >= 0 ? clinic : google).push(x); });
+        for(var i = 0; i < Math.max(clinic.length, google.length); i++){
+            if(google[i]) out.push(google[i]);
+            if(clinic[i]) out.push(clinic[i]);
+        }
+        return out;
+    }
+
     function reviews(r){
         if(!r) return;
         var sig = JSON.stringify(r);
@@ -92,9 +104,12 @@
         if(!Array.isArray(r.items)) return;
         var list = $('rev-list'), cta = $('rev-cta');
         all('#rev-list > li:not(.ask)').forEach(function(li){ li.remove(); });
-        r.items.filter(function(x){ return x && x.on !== false && str(x.text); }).forEach(function(x, i){
+        var shown = alternate(r.items.filter(function(x){ return x && x.on !== false && str(x.text); }));
+        var more = $('rev-more-box');
+        if(more) more.hidden = shown.length <= SHOW;
+        shown.forEach(function(x, i){
             var li = el('li'), who = el('div'), info = el('span'), name = str(x.name) || 'مريض';
-            li.className = 'rcard rv';
+            li.className = i < SHOW ? 'rcard rv' : 'rcard rv extra';
             li.style.setProperty('--d', (i % 3 * 0.08) + 's');
             who.className = 'who';
             var initial = el('i', name.charAt(0));
@@ -109,6 +124,22 @@
             if(window.reveal) window.reveal(li); else li.classList.add('in');
         });
     }
+
+    // زرار «المزيد من التقييمات»: يفتح الباقي ويقفله
+    var moreButton = $('rev-more');
+    if(moreButton) moreButton.addEventListener('click', function(){
+        var list = $('rev-list'), open = list.classList.toggle('all');
+        moreButton.setAttribute('aria-expanded', String(open));
+        moreButton.textContent = open ? 'تقييمات أقل' : 'المزيد من التقييمات';
+        if(open){
+            // على الموبايل الكروت في صف واحد: نودّيه على أول كارت جديد
+            var first = list.querySelector('.extra');
+            if(first && list.scrollWidth > list.clientWidth) first.scrollIntoView({ behavior:'smooth', block:'nearest', inline:'center' });
+        }else{
+            list.scrollLeft = 0;
+            $('reviews').scrollIntoView({ behavior:'smooth' });
+        }
+    });
 
     function fitNotice(){
         var box = $('notice');

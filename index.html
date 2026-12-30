@@ -192,6 +192,18 @@ section.block{padding:clamp(64px,9vw,112px) 0}
 .rcard.ask p{opacity:.92}
 .rcard.ask .btn{background:#fff;color:#a01b28;min-width:200px}
 .rcard.ask a.more{font-weight:600;text-underline-offset:5px}
+.rcards:not(.all) > .rcard.extra{display:none}
+.rmore{display:flex;justify-content:center;margin-top:24px}
+.rmore[hidden]{display:none}
+.rmore .btn{min-width:260px}
+/* على الشاشة الواسعة كارت «كشفت عندنا» سطر عريض تحت الكروت، مش كارت لوحده */
+@media (min-width:861px){
+  .rcard.ask{grid-column:1/-1;display:grid;grid-template-columns:1fr auto auto;grid-template-areas:"title rate all" "note rate all";align-items:center;column-gap:28px;row-gap:2px;text-align:start;padding:26px 34px}
+  .rcard.ask h3{grid-area:title}
+  .rcard.ask p{grid-area:note}
+  .rcard.ask .btn{grid-area:rate}
+  .rcard.ask a.more{grid-area:all}
+}
 @media (max-width:860px){
   .rcards{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:84%;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 22px;margin-top:24px;scrollbar-width:none}
   .rcards::-webkit-scrollbar{display:none}
@@ -520,6 +532,7 @@ footer b{display:block;color:var(--on-ink);font-family:var(--head);font-weight:5
         <a class="more" data-c="map" href="https://maps.app.goo.gl/Ug9wx2EMHAGFcmYN9" target="_blank" rel="noopener">شوف كل التقييمات</a>
       </li>
     </ul>
+    <div class="rmore" id="rev-more-box" hidden><button type="button" class="btn line" id="rev-more" aria-controls="rev-list" aria-expanded="false">المزيد من التقييمات</button></div>
   </div>
 </section>
 
