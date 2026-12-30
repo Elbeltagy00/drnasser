@@ -41,8 +41,8 @@
   "openingHoursSpecification": [{
     "@type": "OpeningHoursSpecification",
     "dayOfWeek": ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"],
-    "opens": "17:30",
-    "closes": "22:30"
+    "opens": "17:00",
+    "closes": "22:00"
   }]
 }
 </script>
@@ -366,7 +366,7 @@ footer b{display:block;color:var(--on-ink);font-family:var(--head);font-weight:5
   <div class="tonight enter" style="--d:1.1s">
     <div class="lbl"><b>مواعيد العيادة</b><span>السبت للخميس، والجمعة إجازة</span></div>
     <div class="track" aria-hidden="true"><span class="fill" id="day-fill"></span><span class="now" id="day-now" hidden></span></div>
-    <div class="hours"><span>5:30 م</span><span>10:30 م</span></div>
+    <div class="hours"><span>5:00 م</span><span>10:00 م</span></div>
   </div>
 </div>
 
@@ -501,7 +501,7 @@ footer b{display:block;color:var(--on-ink);font-family:var(--head);font-weight:5
       <div class="rv" style="display:grid;gap:22px;align-content:start">
         <div class="tile">
           <h3>مواعيد العمل</h3>
-          <p>يومياً من 5:30 مساءً إلى 10:30 مساءً ما عدا الجمعة إجازة</p>
+          <p>يومياً من 5:00 مساءً إلى 10:00 مساءً ما عدا الجمعة إجازة</p>
         </div>
         <div class="tile">
           <h3>للحجز والاستفسار</h3>
@@ -540,7 +540,7 @@ footer b{display:block;color:var(--on-ink);font-family:var(--head);font-weight:5
     <div class="rv" style="--d:.12s">
       <h2 class="title">أسئلة شائعة</h2>
       <details><summary>كيف أحجز كشف؟</summary><p>اختار اليوم والساعة في "احجز ميعادك" واكتب بياناتك، أو احجز على واتساب، أو اتصل على 01270677710 أو الأرضي 0402219799.</p></details>
-      <details><summary>إيه مواعيد العيادة؟</summary><p>يومياً من 5:30 مساءً إلى 10:30 مساءً، ويوم الجمعة إجازة.</p></details>
+      <details><summary>إيه مواعيد العيادة؟</summary><p>يومياً من 5:00 مساءً إلى 10:00 مساءً، ويوم الجمعة إجازة.</p></details>
       <details><summary>فين العيادة؟</summary><p>المحلة الكبرى - أبو شاهين - شارع مستشفى الرواد - بجوار معمل نبضة. تقدر تفتح الموقع على الخريطة من قسم العيادة.</p></details>
       <details><summary>أجيب إيه معايا في الكشف؟</summary><p>يُفضّل إحضار أي تحاليل أو أشعة أو تقارير طبية سابقة، وقائمة بالأدوية اللي بتاخدها حالياً.</p></details>
     </div>
@@ -592,10 +592,10 @@ footer b{display:block;color:var(--on-ink);font-family:var(--head);font-weight:5
             var map = {};
             parts.forEach(function(p){ map[p.type] = p.value; });
             var minutes = (parseInt(map.hour, 10) % 24) * 60 + parseInt(map.minute, 10);
-            var open = map.weekday !== 'Fri' && minutes >= 1050 && minutes < 1350;
+            var open = map.weekday !== 'Fri' && minutes >= 1020 && minutes < 1320;
             box.className = 'status enter ' + (open ? 'open' : 'closed');
-            text.textContent = map.weekday === 'Fri' ? 'مغلق اليوم - الجمعة إجازة' : open ? 'مفتوح الآن حتى 10:30 مساءً' : 'مغلق الآن - نفتح 5:30 مساءً';
-            var at = (minutes - 1050) / 300;
+            text.textContent = map.weekday === 'Fri' ? 'مغلق اليوم - الجمعة إجازة' : open ? 'مفتوح الآن حتى 10:00 مساءً' : 'مغلق الآن - نفتح 5:00 مساءً';
+            var at = (minutes - 1020) / 300;
             $('day-now').hidden = !open;
             if(open) $('day-now').style.right = (at * 100) + '%';
             $('day-fill').style.transform = 'scaleX(' + (open ? Math.max(at, .02) : 1) + ')';
